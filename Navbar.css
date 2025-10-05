@@ -1,0 +1,120 @@
+/* Navbar styles */
+.navbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 100vw;
+  left: 0;
+  top: 0;
+  height: 72px;
+  padding: 0 4vw;
+  background: #fff;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.03);
+  position: fixed;
+  z-index: 100;
+}
+.navbar-logo {
+  font-family: 'Montserrat', sans-serif;
+  font-weight: 600;
+  letter-spacing: 0.3em;
+  border: 2px solid #222;
+  padding: 0.3em 1.2em;
+  font-size: 1.3em;
+}
+.navbar-links {
+  display: flex;
+  align-items: center;
+  gap: 2rem;
+  list-style: none;
+  margin: 0;
+}
+.navbar-links li {
+  position: relative;
+}
+.navbar-links a {
+  text-decoration: none;
+  color: #222;
+  font-size: 1.1em;
+  padding: 0.3em 0.8em;
+  border-radius: 8px;
+  transition: background 0.2s, color 0.2s;
+}
+.navbar-links a.active {
+  color: #FFBF00 !important;
+  font-weight: 600;
+  background: transparent !important;
+  border: none !important;
+  box-shadow: none !important;
+  outline: none !important;
+  border-radius: 0 !important;
+  position: relative;
+}
+.navbar-links a.active::after {
+  content: "";
+  display: block;
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -2px;
+  height: 3px;
+  background: #FFBF00;
+  border-radius: 2px;
+  width: 100%;
+}
+.navbar-quote-btn {
+  background: #3867d6;
+  color: #fff !important;
+  border-radius: 2em;
+  padding: 0.5em 1.5em;
+  font-weight: 500;
+  border: none;
+  transition: background 0.2s;
+}
+.navbar-quote-btn:hover {
+  background: #274b8c;
+}
+/* Hamburger styles */
+.navbar-hamburger {
+  display: none;
+  flex-direction: column;
+  cursor: pointer;
+  width: 32px;
+  height: 32px;
+  justify-content: center;
+}
+.navbar-hamburger span {
+  height: 4px;
+  width: 100%;
+  background: #222;
+  margin: 4px 0;
+  border-radius: 2px;
+  transition: 0.3s;
+}
+.navbar-toggle {
+  display: none;
+}
+@media (max-width: 900px) {
+  .navbar-links {
+    position: absolute;
+    top: 100%;
+    left: 0;
+    right: 0;
+    background: #fff;
+    flex-direction: column;
+    gap: 0;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.05);
+    display: none;
+    z-index: 10;
+  }
+  .navbar-links li {
+    width: 100%;
+    text-align: center;
+    margin: 0.5em 0;
+  }
+  .navbar-toggle:checked ~ .navbar-links {
+    display: flex;
+  }
+  .navbar-hamburger {
+    display: flex;
+  }
+}
